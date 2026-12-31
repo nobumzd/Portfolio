@@ -509,3 +509,17 @@
     probe(prefix, 1, [], images => init(card, images));
   });
 })();
+
+/* ---- ANIMATED WEBP: pause offscreen (decode load reduction) ---- */
+(function () {
+  const imgs = document.querySelectorAll('img[data-anim][data-poster]');
+  if (!imgs.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const el = e.target;
+      const target = e.isIntersecting ? el.dataset.anim : el.dataset.poster;
+      if (el.getAttribute('src') !== target) el.setAttribute('src', target);
+    });
+  }, { rootMargin: '300px 0px' });
+  imgs.forEach(el => io.observe(el));
+})();
