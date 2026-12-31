@@ -381,7 +381,7 @@
   const DURATION = 5000;
   const MAX      = 10;
 
-  const EXTS       = ['webp', 'jpg', 'jpeg', 'png', 'mp4', 'mov', 'webm'];
+  const EXTS       = ['webp', 'jpg', 'jpeg', 'mp4', 'png', 'mov', 'webm'];
   const VIDEO_EXTS = ['mp4', 'mov', 'webm'];
 
   function probeOne(prefix, idx, exts, cb) {
