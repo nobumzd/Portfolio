@@ -253,7 +253,6 @@
 
   function frame(t) {
     raf = requestAnimationFrame(frame);
-    if (window.__scrolling) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#080d1a';
     ctx.fillRect(0, 0, W, H);
@@ -522,29 +521,4 @@
     // index 1から全部probeする（HTMLのimgに依存せず動画も初枚目対応）
     probe(prefix, 1, [], images => init(card, images));
   });
-})();
-
-/* ---- ANIMATED WEBP: pause offscreen & while scrolling ---- */
-(function () {
-  const imgs = document.querySelectorAll('img[data-anim][data-poster]');
-  if (!imgs.length || !('IntersectionObserver' in window)) return;
-  const visible = new Set();
-  let scrollTimer = null;
-  window.__scrolling = false;
-  function apply() {
-    imgs.forEach(el => {
-      const target = (!window.__scrolling && visible.has(el)) ? el.dataset.anim : el.dataset.poster;
-      if (el.getAttribute('src') !== target) el.setAttribute('src', target);
-    });
-  }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
-    apply();
-  }, { rootMargin: '300px 0px' });
-  imgs.forEach(el => io.observe(el));
-  window.addEventListener('scroll', () => {
-    if (!window.__scrolling) { window.__scrolling = true; apply(); }
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => { window.__scrolling = false; apply(); }, 180);
-  }, { passive: true });
 })();
