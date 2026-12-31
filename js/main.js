@@ -540,11 +540,19 @@
     v.src = slot.dataset.mov;
     v.autoplay = true;
     v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute('muted', '');
     v.loop = true;
     v.playsInline = true;
+    v.setAttribute('playsinline', '');
     v.setAttribute('preload', 'auto');
     if (slot.dataset.poster) v.poster = slot.dataset.poster;
     if (img.alt) v.setAttribute('aria-label', img.alt);
+    v.addEventListener('canplay', () => { v.play().catch(() => {}); });
     img.replaceWith(v);
+    v.play().catch(() => {});
   });
+  document.addEventListener('touchstart', () => {
+    document.querySelectorAll('.anim-slot video').forEach(x => { if (x.paused) x.play().catch(() => {}); });
+  }, { passive: true });
 })();
