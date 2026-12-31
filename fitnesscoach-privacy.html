@@ -82,12 +82,41 @@
   p { margin: 10px 0; }
   ul { padding-left: 20px; margin: 10px 0; }
   a { color: #0066cc; word-break: break-all; }
+  .band {
+    background: var(--yellow);
+    padding: 36px 20px;
+    margin-top: 8px;
+  }
+  .band-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .band-logo { height: 64px; width: auto; display: block; }
+  .band-copy {
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    margin: 0;
+    border-left: 2px solid rgba(0, 0, 0, 0.55);
+    padding-left: 30px;
+  }
+  .band-badge { height: 44px; width: auto; display: block; }
+  @media (max-width: 640px) {
+    .band-inner { flex-direction: column; gap: 18px; }
+    .band-copy { border-left: none; padding-left: 0; text-align: center; }
+  }
   footer {
     background: var(--ink);
     color: rgba(255, 255, 255, 0.75);
     text-align: center;
-    padding: 26px 16px 30px;
-    font-size: 12px;
+    padding: 24px 16px 28px;
+    font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.08em;
   }
@@ -151,6 +180,14 @@
   <h2>8. 本ポリシーの変更</h2>
   <p>本ポリシーの内容は、必要に応じて変更することがあります。変更後の内容は、本ページに掲載した時点で効力を生じます。</p>
 </main>
+
+<section class="band">
+  <div class="band-inner">
+    <img class="band-logo" src="fitnesscoach-logo.png" alt="Fitness Coach">
+    <p class="band-copy">YOUR BEST BODY,<br>YOUR BEST LIFE.</p>
+    <a href="https://apps.apple.com/jp/app/fitness-coach/id6852639605"><img class="band-badge" src="fitnesscoach-appstore-badge.svg" alt="Download on the App Store"></a>
+  </div>
+</section>
 
 <footer>© 2026 Nobuhiro Matsuda</footer>
 </body>
