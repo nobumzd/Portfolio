@@ -4,35 +4,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>プライバシーポリシー | Fitness Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --yellow: #fcfb04;
+    --ink: #111111;
+    --gray-text: #5d6470;
+  }
+  * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-    line-height: 1.8;
-    color: #1a1d20;
-    background: #f7f7f2;
+    font-family: "Archivo", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    font-feature-settings: "palt" 1, "kern" 1;
+    line-height: 1.9;
+    color: var(--ink);
+    background: #ffffff;
     margin: 0;
-    padding: 24px 16px 64px;
+  }
+  header {
+    background: var(--yellow);
+    padding: 28px 20px 30px;
+  }
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .logo {
+    height: 56px;
+    width: auto;
+    display: block;
+  }
+  .title-block {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 0;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  h1::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 6px;
+    background: var(--yellow);
+    margin-top: 12px;
+  }
+  .updated {
+    color: var(--gray-text);
+    font-size: 13px;
+    font-weight: 400;
+    margin: 16px 0 0;
   }
   main {
-    max-width: 720px;
+    max-width: 800px;
     margin: 0 auto;
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 32px 28px;
+    padding: 8px 20px 56px;
   }
-  h1 { font-size: 22px; margin: 0 0 8px; }
-  h2 { font-size: 16px; margin: 32px 0 8px; }
-  p, li { font-size: 14px; }
-  ul { padding-left: 20px; }
-  .updated { color: #5d6470; font-size: 13px; margin-bottom: 24px; }
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 36px 0 10px;
+  }
+  h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 5px;
+    background: var(--yellow);
+    margin-top: 6px;
+  }
+  p, li { font-size: 14.5px; }
+  p { margin: 10px 0; }
+  ul { padding-left: 20px; margin: 10px 0; }
   a { color: #0066cc; word-break: break-all; }
+  footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    padding: 26px 16px 30px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+  }
 </style>
 </head>
 <body>
-<main>
+<header>
+  <div class="header-inner">
+    <img class="logo" src="fitnesscoach-logo.png" alt="Fitness Coach">
+  </div>
+</header>
+
+<div class="title-block">
   <h1>プライバシーポリシー</h1>
   <p class="updated">アプリ「Fitness Coach」／最終更新日: 2026年12月27日</p>
+</div>
 
+<main>
   <p>Fitness Coach（以下「本アプリ」）は、Nobuhiro Matsuda（以下「開発者」）が提供するトレーニング記録アプリです。本アプリにおける利用者の情報の取り扱いについて、以下のとおり定めます。</p>
 
   <h2>1. 本アプリが記録する情報</h2>
@@ -78,5 +151,7 @@
   <h2>8. 本ポリシーの変更</h2>
   <p>本ポリシーの内容は、必要に応じて変更することがあります。変更後の内容は、本ページに掲載した時点で効力を生じます。</p>
 </main>
+
+<footer>© 2026 Nobuhiro Matsuda</footer>
 </body>
 </html>
