@@ -347,12 +347,12 @@
     });
   }
 
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  }, { passive: true });
+  let lastSy = -1;
+  (function loop() {
+    const syNow = window.scrollY;
+    if (syNow !== lastSy) { lastSy = syNow; update(); }
+    requestAnimationFrame(loop);
+  })();
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
@@ -380,12 +380,12 @@
     el.style.transform = `translateY(${sy + viewportY}px)`;
   }
 
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { update(); ticking = false; });
-  }, { passive: true });
+  let lastSy = -1;
+  (function loop() {
+    const syNow = window.scrollY;
+    if (syNow !== lastSy) { lastSy = syNow; update(); }
+    requestAnimationFrame(loop);
+  })();
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
