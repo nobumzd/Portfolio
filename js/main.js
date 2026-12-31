@@ -436,9 +436,12 @@
       let el;
       if (VIDEO_EXTS.includes(ext)) {
         el = document.createElement('video');
-        el.src = src; el.autoplay = true; el.muted = true;
+        el.muted = true; el.defaultMuted = true;
+        el.setAttribute('muted', '');
+        el.autoplay = true;
         el.loop = false; el.playsInline = true; /* 1回再生→次スライドへ */
         el.setAttribute('playsinline', '');
+        el.src = src;
       } else {
         el = document.createElement('img');
         el.src = src; el.alt = '';
@@ -493,9 +496,11 @@
       if (endedHandler) { slides.forEach(el => el.removeEventListener('ended', endedHandler)); }
 
       if (current.tagName === 'VIDEO') {
-        // 動画：再生終了時に次へ
+        // 動画：再生終了時に次へ。再生が始まらない環境向けにフォールバックも付ける
         endedHandler = () => goTo(cur + 1);
         current.addEventListener('ended', endedHandler, { once: true });
+        const durMs = (isFinite(current.duration) && current.duration > 0) ? current.duration * 1000 + 800 : 7000;
+        timer = setTimeout(() => goTo(cur + 1), durMs);
       } else {
         // 画像：固定5秒
         endedHandler = null;
