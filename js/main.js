@@ -522,3 +522,29 @@
     probe(prefix, 1, [], images => init(card, images));
   });
 })();
+
+/* ---- SAFARI: HEVC ALPHA VIDEO / OTHERS: ANIMATED WEBP ---- */
+(function () {
+  const probe = document.createElement('video');
+  if (!probe.canPlayType) return;
+  const ua = navigator.userAgent;
+  const isSafari = /safari/i.test(ua) && !/chrome|chromium|android|crios|fxios|edg/i.test(ua);
+  const canMov = probe.canPlayType('video/quicktime') !== '' ||
+                 (isSafari && probe.canPlayType('video/mp4; codecs="hvc1"') !== '');
+  if (!canMov) return;
+  document.querySelectorAll('.anim-slot[data-mov]').forEach(slot => {
+    const img = slot.querySelector('img');
+    if (!img) return;
+    const v = document.createElement('video');
+    if (img.className) v.className = img.className;
+    v.src = slot.dataset.mov;
+    v.autoplay = true;
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('preload', 'auto');
+    if (slot.dataset.poster) v.poster = slot.dataset.poster;
+    if (img.alt) v.setAttribute('aria-label', img.alt);
+    img.replaceWith(v);
+  });
+})();

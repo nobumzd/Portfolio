@@ -612,6 +612,7 @@ footer {
   transition: opacity 0.8s ease;
 }
 #clay-earth-parallax video, #clay-earth-parallax img { width: 100%; height: auto; display: block; }
+.anim-slot { display: contents; }
 @media (max-width: 768px) {
   #clay-earth-parallax { width: 70vw; left: -20vw; }
 }
