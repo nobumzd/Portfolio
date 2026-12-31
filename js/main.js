@@ -96,6 +96,9 @@
   const sections  = ['about','outline','works','contact'];
 
   window.addEventListener('scroll', () => {
+    const now = performance.now();
+    if (window.__lastScrollFx && now - window.__lastScrollFx < 32) return;
+    window.__lastScrollFx = now;
     const sy = window.scrollY;
 
     if (sy > 60) header.classList.add('scrolled');
@@ -250,6 +253,7 @@
 
   function frame(t) {
     raf = requestAnimationFrame(frame);
+    if (window.__scrolling) return;
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = '#080d1a';
     ctx.fillRect(0, 0, W, H);
@@ -343,7 +347,12 @@
     });
   }
 
-  window.addEventListener('scroll', update, { passive: true });
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
@@ -371,7 +380,12 @@
     el.style.transform = `translateY(${sy + viewportY}px)`;
   }
 
-  window.addEventListener('scroll', update, { passive: true });
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { update(); ticking = false; });
+  }, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
@@ -510,16 +524,27 @@
   });
 })();
 
-/* ---- ANIMATED WEBP: pause offscreen (decode load reduction) ---- */
+/* ---- ANIMATED WEBP: pause offscreen & while scrolling ---- */
 (function () {
   const imgs = document.querySelectorAll('img[data-anim][data-poster]');
   if (!imgs.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      const el = e.target;
-      const target = e.isIntersecting ? el.dataset.anim : el.dataset.poster;
+  const visible = new Set();
+  let scrollTimer = null;
+  window.__scrolling = false;
+  function apply() {
+    imgs.forEach(el => {
+      const target = (!window.__scrolling && visible.has(el)) ? el.dataset.anim : el.dataset.poster;
       if (el.getAttribute('src') !== target) el.setAttribute('src', target);
     });
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+    apply();
   }, { rootMargin: '300px 0px' });
   imgs.forEach(el => io.observe(el));
+  window.addEventListener('scroll', () => {
+    if (!window.__scrolling) { window.__scrolling = true; apply(); }
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { window.__scrolling = false; apply(); }, 180);
+  }, { passive: true });
 })();
