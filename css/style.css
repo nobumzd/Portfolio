@@ -588,7 +588,7 @@ footer {
   pointer-events: none; z-index: 2;
   opacity: 1;
 }
-.cloud-p video, .cloud-p img { width: 100%; height: auto; display: block; }
+.cloud-p video { width: 100%; height: auto; display: block; }
 .cloud-p-L { left: calc(50% - 450px - 260px); }
 .cloud-p-R { left: calc(50% + 450px - 90px); } /* 30px左に移動 */
 @media (prefers-color-scheme: light) {
@@ -611,8 +611,7 @@ footer {
   opacity: 1;
   transition: opacity 0.8s ease;
 }
-#clay-earth-parallax video, #clay-earth-parallax img { width: 100%; height: auto; display: block; }
-.anim-slot { display: contents; }
+#clay-earth-parallax video { width: 100%; height: auto; display: block; }
 @media (max-width: 768px) {
   #clay-earth-parallax { width: 70vw; left: -20vw; }
 }

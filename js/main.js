@@ -96,9 +96,6 @@
   const sections  = ['about','outline','works','contact'];
 
   window.addEventListener('scroll', () => {
-    const now = performance.now();
-    if (window.__lastScrollFx && now - window.__lastScrollFx < 32) return;
-    window.__lastScrollFx = now;
     const sy = window.scrollY;
 
     if (sy > 60) header.classList.add('scrolled');
@@ -346,12 +343,7 @@
     });
   }
 
-  let lastSy = -1;
-  (function loop() {
-    const syNow = window.scrollY;
-    if (syNow !== lastSy) { lastSy = syNow; update(); }
-    requestAnimationFrame(loop);
-  })();
+  window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
@@ -379,12 +371,7 @@
     el.style.transform = `translateY(${sy + viewportY}px)`;
   }
 
-  let lastSy = -1;
-  (function loop() {
-    const syNow = window.scrollY;
-    if (syNow !== lastSy) { lastSy = syNow; update(); }
-    requestAnimationFrame(loop);
-  })();
+  window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   update();
 })();
@@ -394,7 +381,7 @@
   const DURATION = 5000;
   const MAX      = 10;
 
-  const EXTS       = ['webp', 'jpg', 'jpeg', 'mp4', 'png', 'mov', 'webm'];
+  const EXTS       = ['webp', 'jpg', 'jpeg', 'png', 'mp4', 'mov', 'webm'];
   const VIDEO_EXTS = ['mp4', 'mov', 'webm'];
 
   function probeOne(prefix, idx, exts, cb) {
@@ -436,12 +423,9 @@
       let el;
       if (VIDEO_EXTS.includes(ext)) {
         el = document.createElement('video');
-        el.muted = true; el.defaultMuted = true;
-        el.setAttribute('muted', '');
-        el.autoplay = true;
+        el.src = src; el.autoplay = true; el.muted = true;
         el.loop = false; el.playsInline = true; /* 1回再生→次スライドへ */
         el.setAttribute('playsinline', '');
-        el.src = src;
       } else {
         el = document.createElement('img');
         el.src = src; el.alt = '';
@@ -496,11 +480,9 @@
       if (endedHandler) { slides.forEach(el => el.removeEventListener('ended', endedHandler)); }
 
       if (current.tagName === 'VIDEO') {
-        // 動画：再生終了時に次へ。再生が始まらない環境向けにフォールバックも付ける
+        // 動画：再生終了時に次へ
         endedHandler = () => goTo(cur + 1);
         current.addEventListener('ended', endedHandler, { once: true });
-        const durMs = (isFinite(current.duration) && current.duration > 0) ? current.duration * 1000 + 800 : 7000;
-        timer = setTimeout(() => goTo(cur + 1), durMs);
       } else {
         // 画像：固定5秒
         endedHandler = null;

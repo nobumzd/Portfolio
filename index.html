@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://nobumzd.github.io/Portfolio/img/OGP.png">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=20261231b">
+<link rel="stylesheet" href="css/style.css">
 <!-- ライトモードのヒーロー背景画像を優先プリロード -->
 <link rel="preload" as="image" href="img/sea_gradation2.png" media="(prefers-color-scheme: light)">
 </head>
@@ -32,14 +32,17 @@
 <canvas id="stars-canvas" aria-hidden="true"></canvas>
 
 <!-- CLOUDS (dark mode / alternating L-R down the page) -->
-<div class="cloud-p cloud-p-L" id="cloud-2" aria-hidden="true"><img src="movie/cloud/cloud_alpha_anim.webp" data-anim="movie/cloud/cloud_alpha_anim.webp" data-poster="movie/cloud/cloud_poster.webp" alt="" aria-hidden="true"></div>
-<div class="cloud-p cloud-p-R" id="cloud-3" aria-hidden="true"><img src="movie/cloud/cloud_alpha_anim_b.webp" data-anim="movie/cloud/cloud_alpha_anim_b.webp" data-poster="movie/cloud/cloud_poster.webp" alt="" aria-hidden="true"></div>
-<div class="cloud-p cloud-p-L" id="cloud-4" aria-hidden="true"><img src="movie/cloud/cloud_alpha_anim_c.webp" data-anim="movie/cloud/cloud_alpha_anim_c.webp" data-poster="movie/cloud/cloud_poster.webp" alt="" aria-hidden="true"></div>
-<div class="cloud-p cloud-p-R" id="cloud-5" aria-hidden="true"><img src="movie/cloud/cloud_alpha_anim.webp" data-anim="movie/cloud/cloud_alpha_anim.webp" data-poster="movie/cloud/cloud_poster.webp" alt="" aria-hidden="true"></div>
-<div class="cloud-p cloud-p-L" id="cloud-6" aria-hidden="true"><img src="movie/cloud/cloud_alpha_anim_b.webp" data-anim="movie/cloud/cloud_alpha_anim_b.webp" data-poster="movie/cloud/cloud_poster.webp" alt="" aria-hidden="true"></div>
+<div class="cloud-p cloud-p-L" id="cloud-2" aria-hidden="true"><video autoplay muted loop playsinline><source src="movie/cloud/cloud_alpha2.mov" type="video/mp4; codecs=hvc1"><source src="movie/cloud/cloud_alpha.webm" type="video/webm"></video></div>
+<div class="cloud-p cloud-p-R" id="cloud-3" aria-hidden="true"><video autoplay muted loop playsinline><source src="movie/cloud/cloud_alpha2.mov" type="video/mp4; codecs=hvc1"><source src="movie/cloud/cloud_alpha.webm" type="video/webm"></video></div>
+<div class="cloud-p cloud-p-L" id="cloud-4" aria-hidden="true"><video autoplay muted loop playsinline><source src="movie/cloud/cloud_alpha2.mov" type="video/mp4; codecs=hvc1"><source src="movie/cloud/cloud_alpha.webm" type="video/webm"></video></div>
+<div class="cloud-p cloud-p-R" id="cloud-5" aria-hidden="true"><video autoplay muted loop playsinline><source src="movie/cloud/cloud_alpha2.mov" type="video/mp4; codecs=hvc1"><source src="movie/cloud/cloud_alpha.webm" type="video/webm"></video></div>
+<div class="cloud-p cloud-p-L" id="cloud-6" aria-hidden="true"><video autoplay muted loop playsinline><source src="movie/cloud/cloud_alpha2.mov" type="video/mp4; codecs=hvc1"><source src="movie/cloud/cloud_alpha.webm" type="video/webm"></video></div>
 
 <div id="clay-earth-parallax" aria-hidden="true">
-  <div class="anim-slot" data-mov="movie/clay_earth_alpha.mov" data-poster="movie/clay_earth_poster.webp"><img src="movie/clay_earth_transparent_anim.webp" alt="" aria-hidden="true" loading="lazy"></div>
+  <video autoplay loop muted playsinline>
+    <source src="movie/clay_earth_transparent2.mov" type='video/mp4; codecs="hvc1"'>
+    <source src="movie/clay_earth_transparent.webm" type="video/webm">
+  </video>
 </div>
 
 <!-- CURSOR -->
@@ -156,7 +159,10 @@
       <p>小規模から大規模まで対応しますが、具体的な会社名や実績に関してはお問合せください。</p>
     </div>
     <div class="about-meta">
-      <div class="anim-slot" data-mov="movie/rocket_alpha.mov" data-poster="movie/rocket_poster.webp"><img class="about-rocket-video" src="movie/rocket_transparent_anim.webp" alt="ロケットの3Dアニメーション" loading="lazy"></div>
+      <video class="about-rocket-video" autoplay loop muted playsinline>
+        <source src="movie/rocket_transparent.mov" type='video/mp4; codecs="hvc1"'>
+        <source src="movie/rocket_transparent.webm" type="video/webm">
+      </video>
     </div>
   </div>
 </section>
@@ -278,6 +284,6 @@
   <p>&copy; 2026 Design Studio Liftoff. All Rights Reserved.</p>
 </footer>
 
-<script src="js/main.js?v=20261231b"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
